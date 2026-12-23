@@ -1,0 +1,522 @@
+/* MeetMind AI - Phase 2 Professional Navy Blue & White SaaS Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --mm-navy-950: #0B1220;
+    --mm-navy-900: #0F172A;
+    --mm-navy-800: #1E293B;
+    --mm-navy-700: #1E3A8A;
+    --mm-blue-600: #1D4ED8;
+    --mm-blue-500: #2563EB;
+    --mm-blue-100: #DBEAFE;
+    --mm-blue-50: #EFF6FF;
+    --mm-bg: #F4F7FB;
+    --mm-surface: #FFFFFF;
+    --mm-surface-muted: #F8FAFC;
+    --mm-border: #E2E8F0;
+    --mm-border-strong: #CBD5E1;
+    --mm-text: #0F172A;
+    --mm-text-muted: #475569;
+    --mm-text-subtle: #64748B;
+    --mm-success-bg: #DCFCE7;
+    --mm-success-text: #166534;
+    --mm-warning-bg: #FEF3C7;
+    --mm-warning-text: #92400E;
+    --mm-danger-bg: #FEE2E2;
+    --mm-danger-text: #991B1B;
+    --mm-radius-lg: 16px;
+    --mm-radius-md: 12px;
+    --mm-radius-sm: 8px;
+    --mm-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --mm-shadow-md: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* Global typography & app canvas */
+html, body, [class*="css"], .stApp {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--mm-text);
+}
+
+.stApp {
+    background-color: var(--mm-bg);
+}
+
+.block-container {
+    max-width: 1320px;
+    padding-top: 1.65rem;
+    padding-bottom: 3rem;
+}
+
+/* Subtle top header bar */
+header[data-testid="stHeader"] {
+    background: rgba(244, 247, 251, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+/* --- Sidebar: Deep Navy SaaS Navigation --- */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, var(--mm-navy-950) 0%, var(--mm-navy-900) 58%, #132247 100%);
+    border-right: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+section[data-testid="stSidebar"] * {
+    color: #E2E8F0;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(148, 163, 184, 0.18);
+    margin: 1rem 0;
+}
+
+/* Sidebar brand block */
+.mm-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0.25rem 0.6rem 0.25rem;
+}
+
+.mm-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.38);
+    flex-shrink: 0;
+}
+
+.mm-brand-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FFFFFF !important;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.mm-brand-sub {
+    font-size: 0.73rem;
+    color: #93C5FD !important;
+    font-weight: 500;
+    margin-top: 0.1rem;
+}
+
+.mm-nav-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94A3B8 !important;
+    margin: 0.5rem 0 0.45rem 0.35rem;
+}
+
+/* Sidebar navigation buttons */
+section[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    border-radius: 10px;
+    padding: 0.62rem 0.9rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+    box-shadow: none;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
+    background-color: transparent;
+    color: #CBD5E1;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, #1D4ED8 0%, #2563EB 100%);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-color: rgba(147, 197, 253, 0.35);
+    box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
+}
+
+.mm-sidebar-status {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 12px;
+    padding: 0.85rem 0.95rem;
+    margin-top: 0.4rem;
+}
+
+.mm-sidebar-status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #F8FAFC !important;
+}
+
+.mm-dot-ok {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22C55E;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    display: inline-block;
+}
+
+.mm-dot-err {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #EF4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+    display: inline-block;
+}
+
+.mm-sidebar-meta {
+    font-size: 0.74rem;
+    color: #94A3B8 !important;
+    margin-top: 0.35rem;
+    line-height: 1.45;
+}
+
+/* --- Hero Header Card --- */
+.mm-hero {
+    background: linear-gradient(125deg, var(--mm-navy-900) 0%, var(--mm-navy-700) 68%, var(--mm-blue-600) 100%);
+    color: #FFFFFF;
+    padding: 1.65rem 1.9rem;
+    border-radius: var(--mm-radius-lg);
+    box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.45);
+    margin-bottom: 1.4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.mm-hero::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    top: -55px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+.mm-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.24rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.14);
+    color: #DBEAFE;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    margin-bottom: 0.65rem;
+}
+
+.mm-hero h1 {
+    margin: 0 0 0.35rem 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    line-height: 1.2;
+}
+
+.mm-hero p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #DBEAFE;
+    max-width: 720px;
+    line-height: 1.5;
+}
+
+/* --- KPI Metric Cards --- */
+.mm-kpi-card {
+    background: var(--mm-surface);
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius-md);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--mm-shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    height: 100%;
+    margin-bottom: 0.75rem;
+}
+
+.mm-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--mm-shadow-md);
+}
+
+.mm-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+}
+
+.mm-kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--mm-text-muted);
+}
+
+.mm-kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    background: var(--mm-blue-50);
+    color: var(--mm-blue-600);
+    border: 1px solid var(--mm-blue-100);
+}
+
+.mm-kpi-value {
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: var(--mm-navy-900);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.mm-kpi-sub {
+    font-size: 0.76rem;
+    color: var(--mm-text-subtle);
+    margin-top: 0.35rem;
+}
+
+/* --- Section Surface Card --- */
+.mm-panel {
+    background: var(--mm-surface);
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius-md);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--mm-shadow-sm);
+    margin-bottom: 1rem;
+}
+
+.mm-section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--mm-navy-900);
+    margin: 0.15rem 0 0.25rem 0;
+    letter-spacing: -0.01em;
+}
+
+.mm-section-sub {
+    font-size: 0.84rem;
+    color: var(--mm-text-subtle);
+    margin: 0 0 0.85rem 0;
+}
+
+/* --- Empty State Card --- */
+.mm-empty {
+    background: var(--mm-surface);
+    border: 1.5px dashed var(--mm-border-strong);
+    border-radius: var(--mm-radius-lg);
+    padding: 2.3rem 1.6rem;
+    text-align: center;
+    margin: 0.6rem 0 1rem 0;
+}
+
+.mm-empty-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--mm-blue-50);
+    border: 1px solid var(--mm-blue-100);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    margin-bottom: 0.8rem;
+}
+
+.mm-empty h4 {
+    margin: 0 0 0.35rem 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--mm-navy-900);
+}
+
+.mm-empty p {
+    margin: 0 auto;
+    max-width: 480px;
+    font-size: 0.88rem;
+    color: var(--mm-text-muted);
+    line-height: 1.5;
+}
+
+/* --- Status Pills --- */
+.mm-pill {
+    display: inline-block;
+    padding: 0.18rem 0.62rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+}
+
+.mm-pill-navy {
+    background: var(--mm-blue-50);
+    color: var(--mm-navy-700);
+    border-color: var(--mm-blue-100);
+}
+
+.mm-pill-success {
+    background: var(--mm-success-bg);
+    color: var(--mm-success-text);
+}
+
+.mm-pill-warning {
+    background: var(--mm-warning-bg);
+    color: var(--mm-warning-text);
+}
+
+.mm-pill-danger {
+    background: var(--mm-danger-bg);
+    color: var(--mm-danger-text);
+}
+
+/* --- Transcript Segment Viewer --- */
+.mm-transcript-box {
+    background: var(--mm-surface);
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius-md);
+    padding: 1rem 1.2rem;
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+.mm-utterance {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid #F1F5F9;
+    border-radius: 8px;
+}
+
+.mm-utterance:last-child {
+    border-bottom: none;
+}
+
+.mm-utterance:hover {
+    background: var(--mm-surface-muted);
+}
+
+.mm-utterance-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.22rem;
+}
+
+.mm-speaker {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--mm-navy-700);
+}
+
+.mm-timestamp {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--mm-text-subtle);
+    background: #F1F5F9;
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.mm-utterance-text {
+    font-size: 0.89rem;
+    color: var(--mm-text);
+    line-height: 1.5;
+}
+
+/* --- Main area button polish --- */
+.stMain .stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.52rem 1rem;
+    transition: all 0.15s ease;
+}
+
+.stMain .stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, var(--mm-navy-700) 0%, var(--mm-blue-600) 100%);
+    border: 1px solid var(--mm-blue-600);
+    color: #FFFFFF;
+}
+
+.stMain .stButton > button[kind="primary"]:hover {
+    background: linear-gradient(90deg, var(--mm-navy-900) 0%, var(--mm-navy-700) 100%);
+    border-color: var(--mm-navy-900);
+}
+
+.stMain .stButton > button[kind="secondary"] {
+    background: var(--mm-surface);
+    border: 1px solid var(--mm-border-strong);
+    color: var(--mm-navy-900);
+}
+
+.stMain .stButton > button[kind="secondary"]:hover {
+    background: var(--mm-blue-50);
+    border-color: var(--mm-blue-500);
+    color: var(--mm-navy-700);
+}
+
+/* --- Styled Streamlit Containers --- */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--mm-surface);
+    border-color: var(--mm-border);
+    border-radius: var(--mm-radius-md);
+    box-shadow: var(--mm-shadow-sm);
+}
+
+/* Tabs polish */
+button[data-baseweb="tab"] {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--mm-text-muted);
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--mm-blue-600);
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .mm-hero {
+        padding: 1.25rem 1.2rem;
+    }
+
+    .mm-hero h1 {
+        font-size: 1.4rem;
+    }
+
+    .mm-kpi-value {
+        font-size: 1.6rem;
+    }
+}

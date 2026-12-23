@@ -1,0 +1,44 @@
+Meeting Title: Capstone Project Sprint Planning - Smart Campus Resource Finder
+Date: 2026-12-22
+Time: 10:00 AM - 10:40 AM
+Participants: Prof. Meera Nair (Faculty Advisor), Aarav Sharma (Team Lead), Priya Verma (Backend Developer), Rohan Kulkarni (Frontend Developer), Ananya Iyer (Data & QA Lead)
+
+[10:00] Aarav Sharma: Good morning everyone. Thanks for joining our sprint planning meeting for the Smart Campus Resource Finder capstone project. Today we need to finalize our MVP scope, lock down the database design, and assign tasks before our mid-semester review on January 8th.
+
+[10:03] Prof. Meera Nair: Morning team. Before jumping into tasks, make sure your MVP stays focused. For the mid-semester evaluation, the panel mainly wants a working search feature for study rooms and lab equipment, plus reliable availability status. Avoid adding AR indoor maps right now.
+
+[10:05] Priya Verma: That makes sense. We decided earlier to use FastAPI and PostgreSQL, so I recommend keeping the MVP limited to three core tables: resources, bookings, and users. Should we also support email notifications in this sprint?
+
+[10:07] Aarav Sharma: Good question. Let's defer automated email notifications to Sprint 2 so we don't slip our January 8th deadline. For Sprint 1, we will only show booking confirmation inside the web app.
+
+[10:08] Prof. Meera Nair: Agreed. That is a sensible scope decision. Please record both decisions—no AR maps for MVP and in-app confirmation only for Sprint 1—in the project specification document.
+
+[10:10] Rohan Kulkarni: For the frontend, I can build the responsive search page and booking form using Streamlit or React. Wait—which framework are we committing to for the demo?
+
+[10:12] Aarav Sharma: Let's finalize React with Tailwind CSS since Rohan already built the wireframe components in React last week. Everyone okay with that?
+
+[10:13] Priya Verma: Works for me. I will expose clean REST endpoints and share the API contract with Rohan first so we don't get blocked.
+
+[10:14] Ananya Iyer: I can prepare a realistic dataset of 60 campus rooms and lab devices so our search and filter tests look authentic during the faculty demo.
+
+[10:16] Aarav Sharma: Awesome. Let's assign owners and clear deadlines for Sprint 1:
+- Priya, please finalize the PostgreSQL schema and share the OpenAPI contract document by December 26, 2026.
+- Rohan, please complete the search dashboard UI and connect it to mock JSON data by December 29, 2026.
+- Ananya, please collect and validate the campus resource CSV dataset (60 records) and upload it to the shared folder by December 27, 2026.
+- I will update the Software Requirements Specification document with today's decisions and circulate it for advisor review by December 24, 2026.
+
+[10:21] Priya Verma: Confirmed, December 26 is achievable for the schema and OpenAPI spec. I'll also double-check conflict prevention for overlapping room bookings.
+
+[10:24] Rohan Kulkarni: December 29 works for the search UI. Could Ananya share the column names by tomorrow so my mock JSON matches her dataset?
+
+[10:25] Ananya Iyer: Yes, I'll send the column schema to Rohan by December 23, 2026 at 5:00 PM.
+
+[10:28] Prof. Meera Nair: Great coordination. Please also schedule a dry-run demo for January 5, 2026 at 2:00 PM in Lab 304 so I can give feedback before the formal review panel on January 8.
+
+[10:31] Aarav Sharma: Noted. I will book Lab 304 and send the calendar invite to everyone by December 24, 2026.
+
+[10:34] Ananya Iyer: Should we also write basic automated test cases for booking conflicts before the dry run?
+
+[10:35] Priya Verma: Definitely. Once the backend API endpoints are ready, Ananya and I can pair on pytest cases. Let's target January 3, 2026 for completing the initial test suite.
+
+[10:38] Aarav Sharma: Perfect. Next standup check-in is December 28, 2026 at 10:00 AM. Thanks everyone for your time!

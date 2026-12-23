@@ -1,0 +1,18 @@
+# Core Web UI, Visualization & Data
+streamlit>=1.69.0
+plotly>=5.24.0
+pandas>=2.2.0
+numpy>=1.26.0
+
+# NLP & Text Processing Foundation
+nltk>=3.9.1
+scikit-learn>=1.5.0
+
+# Configuration, HTTP AI Integration & Environment Management
+python-dotenv>=1.0.1
+requests>=2.31.0
+
+# Audio/Video Decoding & Local Offline Speech-to-Text
+# Note: MeetMind AI includes a PyAV 19+ compatible decoder in modules/audio_transcriber.py
+av>=12.0.0
+faster-whisper>=1.0.3

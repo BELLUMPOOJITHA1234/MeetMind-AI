@@ -1,0 +1,14 @@
+# MeetMind AI v1.2.0 — Production Python Dependencies (Lean Cloud Build)
+# Uses Gemini multimodal STT by default so Render Starter (512 MB RAM) stays fast and stable.
+# To include offline local faster-whisper on 2 GB+ RAM plans, build Docker with:
+#   --build-arg INSTALL_WHISPER=1
+
+streamlit>=1.69.0
+plotly>=5.24.0
+pandas>=2.2.0
+numpy>=1.26.0
+nltk>=3.9.1
+scikit-learn>=1.5.0
+python-dotenv>=1.0.1
+requests>=2.31.0
+av>=12.0.0

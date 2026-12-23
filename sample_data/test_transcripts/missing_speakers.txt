@@ -1,0 +1,7 @@
+Good morning everyone. Let's start the review meeting.
+Note: we should verify the login bug before tomorrow's demo!
+
+Someone mentioned we also need to clean up the test dataset. Is that assigned yet?
+
+[10:15] Aarav Sharma: I can take ownership of the dataset cleanup.
+: Forgot to type my name on this line.

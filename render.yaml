@@ -1,0 +1,66 @@
+# Render Blueprint for MeetMind AI v1.2.0
+# Public access with NO login, private HMAC-signed anonymous workspaces per visitor,
+# persistent disk mounted at /app/data, and Gemini as the default STT provider.
+#
+# NOTE: Deploying creates a PAID Render Starter web service (~$7/mo) + Persistent Disk (~$0.25/GB/mo).
+# Set GEMINI_API_KEY securely inside the Render Dashboard (sync: false) — NEVER commit it to Git.
+
+services:
+  - type: web
+    name: meetmind-ai
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    disk:
+      name: meetmind-data
+      mountPath: /app/data
+      sizeGB: 2
+    envVars:
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: STT_PROVIDER
+        value: gemini
+      - key: MEETMIND_DB_PATH
+        value: /app/data/meetmind.db
+      - key: MEETMIND_RECORDINGS_DIR
+        value: /app/data/recordings
+      - key: MEETMIND_VIDEOS_DIR
+        value: /app/data/videos
+      - key: MEETMIND_BACKUPS_DIR
+        value: /app/data/backups
+      - key: MEETMIND_WORKSPACE_SECRET_PATH
+        value: /app/data/.workspace_secret
+      - key: MEETMIND_WORKSPACE_SECRET
+        generateValue: true
+      - key: MEETMIND_ENABLE_ADMIN_BACKUP
+        value: "false"
+      - key: MEETMIND_USE_LEGACY_LOCAL
+        value: "false"
+      - key: MAX_AUDIO_BYTES
+        value: "52428800"
+      - key: MAX_VIDEO_BYTES
+        value: "209715200"
+      - key: MAX_AUDIO_DURATION_SECONDS
+        value: "1800"
+      - key: AI_MAX_CALLS_PER_HOUR
+        value: "15"
+      - key: AI_MAX_CALLS_PER_DAY
+        value: "50"
+      - key: AI_GLOBAL_MAX_PER_HOUR
+        value: "120"
+      - key: STT_MAX_CALLS_PER_HOUR
+        value: "15"
+      - key: STT_GLOBAL_MAX_PER_HOUR
+        value: "120"
+      - key: UPLOAD_MAX_PER_HOUR
+        value: "30"
+      - key: UPLOAD_GLOBAL_MAX_PER_HOUR
+        value: "200"
+      - key: MEETMIND_LOG_LEVEL
+        value: INFO
